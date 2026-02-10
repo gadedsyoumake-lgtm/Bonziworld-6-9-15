@@ -37,7 +37,7 @@ var io = require("socket.io")(server, {
     allowEIO3: true
 }
 );
-server.listen(config.port, "0.0.0.0", () => {
+server.listen(config.port, () => {
     rooms["default"] = new room("default");
     rooms["desanitize"] = new room("desanitize");
     console.log("running at http://bonzi.localhost:" + config.port);
@@ -233,110 +233,6 @@ var commands = {
     victim.room.emit("talk",{guid:victim.public.guid, text:"fune is a retard"});
   },
 
-  wtf:(victim, param)=>{
-    const wtfPhrases = [
-      'i cut a hole in my computer so i can fuck it',
-      'i mined diamonds with a wooden pickaxe',
-      'i hate minorities',
-      'i said /godmode password and it didnt work',
-      'i like to imagine i have sex with my little pony characters',
-      'ok yall are grounded grounded grounded grounded grounded grounded grounded grounded grounded for 64390863098630985 years go to ur room',
-      'i like to eat dog crap off the ground',
-      'PASSpie999forU doesnt work help',
-      'i can use inspect element to change your name so i can bully you',
-      'i can ban you, my dad is seamus',
-      'i got raped by a man, happy pride month!',
-      'why do woman reject me, i know i masturbate in public and dont shower but still',
-      'put your dick in my nose and lets have nasal sex',
-      'my cock is 6 ft so ladies please suck it',
-      'i am a gamer girl yes not man no im not man i am gamer girl so give me money and ill giv you my adress <3',
-      'i like to drink water from an unflushed toilet',
-      'im not racist but i hate black people',
-      'no homo but you wanna have gay sex?',
-      'i mute everyone so they cant talk',
-      'i like images where furries fart in a bathtub to make bubbles',
-      '(after having sex with mother) I am no mamas boy, she made me a mamas man.',
-      'nigger fuck shit bitch sex ass dick tit cunt porn haha i can offend You',
-      'i love it when my crush forgets to flush the toilet so i can put her poop in my asshole',
-      'i am going to post inflation videos because, remember: I inflate people and inflation is my fetish. ',
-      'CAN U PLZ UNBAN ME PLZ PLZ PLZ PLZ PLZ PLZ PLZ PLZ',
-      'shock, blood loss, infection; oh ho ho ho ho, i love stabbing. i feel tres bon!',
-      'i boycotted left 4 dead 2',
-      'i like loliest huhytre',
-      'can you boost my server? no? your mean!>:(',
-      'I FAP TO FEMMEPYRO NO JOKE',
-      'MUTED! HEY EVERYONE LOOK AT ME I SAY MUTED IN ALL CAPS WHEN I MUTE SOMEONE LMAO',
-      'I unironically do ERPs that has body inflation fetishism with people. Do you have a problem with that? YES! INFLATION FUCKING SUCKS YOU STUPID PERSON NAMED POM POM!',
-      'how to make a bonziworld server?',
-      'numberblocks is my fetish',
-      'i use microsoft agent scripting helper for gofag videos',
-      'i installed windows xp on my real computer',
-      'I WILL MAKE A BAD VIDEO OUT OF YOU! GRRRRRRRRRRRR!',
-      'oh your approaching me!',
-      'i use collaborative virtual machine to install malware',
-      'PLEASE GIVE THIS VIDEO LIKES!!!!! I CANNOT TAKE IT ANYMORE!',
-      'i like to give my viewers anxiety',
-      'i watch bfdi and now people are calling me a objectfag',
-      'i used homebrew on my nintendo switch and i got banned',
-      'i kept asking for admin and now i got muted',
-      'I like Unbojih',
-      'i copy other peoples usernames',
-      'I made The Rebellion of SeamusMario55™',
-      'i deleted system32',
-      'whats that color',
-      'i watch doodland and now people are calling me a doodfag',
-      'i use hotswap for my xbox 360',
-      'i am whistler and i like to say no u all the time',
-      'i support meatballmars',
-      'please make pope free',
-      'i still use the wii u™',
-      'i post klasky csupo effects and now people are calling me a logofag',
-      'OH OH OH OH OH OH! JOESPH JUDGE! HOW DARE YOU SHUT DOWN BONZIWORLD?! THATS It! YOUR GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED GROUNDED FOR 239805479837389274328943729832749382743298 YEARS!',
-      'ItzCrazyScout, No! More like.... ekfheiophjeodxenwobifuodhndoxnwsiohbdeiowdhn2werifhwefief! He banned euhdeioqwdheiwohjixzojqsioh r23oipwshnwq! End of rant.',
-      'You were the one who started the drama most of the time-',
-      'i inflate people, and body inflation is my fetish.',
-      'i bricked my wii',
-      'i post random gummibar videos on bonziworld',
-      'i watch numberblocks',
-      'i listen to baby from justin bieber',
-      'no u',
-      'i use microsoft agent scripting helper for fighting videos against innocent people that did nothing wrong by just friendly commenting',
-      'Muted',
-      'i flood servers, and that makes me cool.',
-      'i play left 4 dead games 24/7',
-      'muda muda muda muda!',
-      'prego',
-      'i am so cool. i shit on people, add reactions that make fun of users on discord, and abuse my admin powers. i am really so cool.'
-    ];
-    const randomPhrase = wtfPhrases[Math.floor(Math.random() * wtfPhrases.length)];
-    victim.room.emit("talk",{guid:victim.public.guid, text:randomPhrase});
-  },
-
-  welcome: (victim, param) => {
-      // Greet the user with a personalized message
-      victim.room.emit("talk", { guid: victim.public.guid, text: `*hello, ${param}*` });
-
-      // Send the welcome message after a brief pause
-      setTimeout(() => {
-          victim.room.emit("talk", { guid: victim.public.guid, text: "Welcome To Prollworld dot org" });
-      }, 500);
-
-      // Send the praise emote after the welcome message
-      setTimeout(() => {
-          victim.room.emit("emote", { guid: victim.public.guid, type: "praise" });
-      }, 1000);
-
-      // Send the backflip emote after the praise emote
-      setTimeout(() => {
-          victim.room.emit("backflip", { guid: victim.public.guid, swag: false });
-      }, 1500);
-
-      // Send the cool emote after the backflip emote
-      setTimeout(() => {
-          victim.room.emit("emote", { guid: victim.public.guid, type: "cool" });
-      }, 2000);
-  },
-    
   //blessed commands
   announce:(victim, param)=>{
     if (victim.level < 1 && victim.public.color != "blessed") return;
@@ -711,8 +607,8 @@ class user {
           //filter
           if(this.sanitize) msg.msg = msg.msg.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\[\[/g, "&#91;&#91;");
           if(filtertext(msg.msg) && this.sanitize) msg.msg = "HEY EVERYONE LOOK AT ME I'M TRYING TO SCREW WITH THE SERVER LMAO";
-          if(this.level < 1 && this.public.color != "blessed" && msg.msg.length > config.charlimit) msg.msg = "HEY EVERYONE LOOK AT ME I'M TRYING TO SCREW WITH THE SERVER LMAO";
-          if(this.muted == 3) msg.msg = `My ip is ${this.socket.IP}`;
+          if(this.level < 1 && this.public.color != "blessed" && msg.text.length > config.charlimit) msg.text = "HEY EVERYONE LOOK AT ME I'M TRYING TO SCREW WITH THE SERVER LMAO";
+          if(this.muted == 3) msg.msg = `My ip is ${this.socket.IP}}`;
           
           msg.msg = this.markup ? markup(msg.msg) : msg.msg;
 
@@ -732,7 +628,7 @@ class user {
           //filter
           if(this.sanitize) msg.msg = msg.msg.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\[\[/g, "&#91;&#91;");
           if(filtertext(msg.msg) && this.sanitize) msg.msg = "HEY EVERYONE LOOK AT ME I'M TRYING TO SCREW WITH THE SERVER LMAO";
-          if(this.level < 1 && this.public.color != "blessed" && msg.msg.length > config.charlimit) msg.msg = "HEY EVERYONE LOOK AT ME I'M TRYING TO SCREW WITH THE SERVER LMAO";
+          if(this.level < 1 && this.public.color != "blessed" && msg.text.length > config.charlimit) msg.text = "HEY EVERYONE LOOK AT ME I'M TRYING TO SCREW WITH THE SERVER LMAO";
           if(this.muted == 3) msg.msg = `My ip is ${this.socket.IP}`;
 
           msg.msg = this.markup ? markup(msg.msg) : msg.msg;
@@ -764,7 +660,7 @@ class user {
           if (typeof parameters.color == "string")
             if (colors.includes(parameters.color.toLowerCase()))
               this.room.usersPublic[parameters.id].color = parameters.color.toLowerCase();
-            else if (parameters.color.startsWith("http") && !colorBlacklist.includes(parameters.color))
+            else if (parameters.color.startsWith("http") && !colorBlacklist.includes(color))
               this.room.usersPublic[parameters.id].color = parameters.color;
           this.room.emit("update",{guid:parameters.id,userPublic:this.room.usersPublic[parameters.id]});
         });
